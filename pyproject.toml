@@ -1,0 +1,116 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perplexity-api-client"
+version = "1.0.0"
+authors = [
+    {name = "Perplexity API Client Contributors"},
+]
+description = "A comprehensive Python client for the Perplexity AI API"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.7"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+]
+keywords = ["perplexity", "ai", "api", "client", "chat", "completion", "streaming"]
+dependencies = [
+    "requests>=2.25.0",
+    "typing-extensions>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-asyncio",
+    "black",
+    "flake8",
+    "mypy",
+    "twine",
+    "build",
+]
+test = [
+    "pytest>=6.0",
+    "pytest-asyncio",
+    "pytest-cov",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/perplexity-api-client"
+"Bug Reports" = "https://github.com/yourusername/perplexity-api-client/issues"
+"Source" = "https://github.com/yourusername/perplexity-api-client"
+"Documentation" = "https://github.com/yourusername/perplexity-api-client#readme"
+"Changelog" = "https://github.com/yourusername/perplexity-api-client/blob/main/CHANGELOG.md"
+
+[project.scripts]
+perplexity-example = "perplexity_api.example:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["perplexity_api*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+perplexity_api = ["py.typed"]
+
+[tool.black]
+line-length = 100
+target-version = ['py37']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
